@@ -1,0 +1,186 @@
+WEBVTT
+
+3dee222f-816b-4390-9f9b-da886eca251b/4-0
+00:00:07.878 --> 00:00:13.369
+<v Nicole F Yu>Hello, as I explained in the last video,
+I used OpenAI Codex to help build and</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/4-1
+00:00:13.369 --> 00:00:18.095
+<v Nicole F Yu>verify the app, and Purdue GenAI Studio to challenge my fee growth</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/4-2
+00:00:18.095 --> 00:00:21.918
+<v Nicole F Yu>assumption.
+The analysis and recommendations are mine.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/6-0
+00:00:23.758 --> 00:00:29.400
+<v Nicole F Yu>This app combines A Costco cash flow
+valuation with a portfolio comparison.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/6-1
+00:00:29.400 --> 00:00:34.078
+<v Nicole F Yu>The decision is frozen at the December
+1st, 2026 market close.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/7-0
+00:00:39.958 --> 00:00:43.961
+<v Nicole F Yu>As you can see here,
+we have our five-year cash flow forecast.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/7-1
+00:00:43.961 --> 00:00:47.964
+<v Nicole F Yu>I forecasted merchandise sales and
+membership fees separately.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/7-2
+00:00:47.964 --> 00:00:52.411
+<v Nicole F Yu>I estimated operating profit,
+applied taxes, added back depreciation,</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/7-3
+00:00:52.411 --> 00:00:56.478
+<v Nicole F Yu>and subtracted capital spending and
+changes in working capital.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/8-0
+00:00:57.758 --> 00:01:00.878
+<v Nicole F Yu>That gave me the cash flow I discounted
+to the decision date.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/9-0
+00:01:03.078 --> 00:01:08.329
+<v Nicole F Yu>The revised model uses an 8.
+84 right here discount rate both from</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/9-1
+00:01:08.329 --> 00:01:14.443
+<v Nicole F Yu>source to market and sector inputs.
+I estimated diluted shares using Costco's</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/9-2
+00:01:14.443 --> 00:01:20.557
+<v Nicole F Yu>reported common share count plus the
+incremental dilution from the restricted</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/9-3
+00:01:20.557 --> 00:01:24.398
+<v Nicole F Yu>stock units. The result is a $205.
+19 per share.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/10-0
+00:01:25.358 --> 00:01:32.107
+<v Nicole F Yu>I applied a 10% margin of safety,
+which gives me a maximum entry price of</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/10-1
+00:01:32.107 --> 00:01:34.478
+<v Nicole F Yu>$184.67, which we can see.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/11-0
+00:01:35.518 --> 00:01:36.038
+<v Nicole F Yu>The 7%.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/12-0
+00:01:44.478 --> 00:01:47.800
+<v Nicole F Yu>Here,
+we're looking at the original portfolio,</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/12-1
+00:01:47.800 --> 00:01:52.607
+<v Nicole F Yu>which holds 60% SGOV and 40% VT.
+The hypothetical portfolio moves 5</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/12-2
+00:01:52.607 --> 00:01:58.262
+<v Nicole F Yu>percentage points from VT to COST.
+I compared both portfolios using the same</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/12-3
+00:01:58.262 --> 00:02:00.878
+<v Nicole F Yu>historical data and cost assumptions.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/13-0
+00:02:02.078 --> 00:02:07.553
+<v Nicole F Yu>The estimated net annual return goes from
+6.1 to 6.6 percent.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/13-1
+00:02:07.553 --> 00:02:14.440
+<v Nicole F Yu>The hypothetical portfolio clears the 6%
+minimum and the four-year model just</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/13-2
+00:02:14.440 --> 00:02:20.798
+<v Nicole F Yu>checks. The valuation check still fails,
+so the app recommends 0% COST.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/15-0
+00:02:30.398 --> 00:02:33.838
+<v Nicole F Yu>To check that the pieces are connected,
+I changed one input.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/16-0
+00:02:37.518 --> 00:02:46.462
+<v Nicole F Yu>Membership fee growth drops from 7% to 5%.
+First-year free cash flow falls from</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/16-1
+00:02:46.462 --> 00:02:52.165
+<v Nicole F Yu>about 4.87 billion, and now it's at 4.
+73 billion.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/16-2
+00:02:52.165 --> 00:02:56.078
+<v Nicole F Yu>The entry ceiling falls from 167.34</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/17-0
+00:02:56.638 --> 00:02:59.358
+<v Nicole F Yu>and the recommendation stays at zero.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/18-0
+00:03:00.638 --> 00:03:01.358
+<v Nicole F Yu>Reset.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/19-0
+00:03:03.278 --> 00:03:04.318
+<v Nicole F Yu>Go restore.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/20-0
+00:03:05.598 --> 00:03:09.558
+<v Nicole F Yu>the original assumptions and the $184.
+67 ceiling.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/21-0
+00:03:16.558 --> 00:03:19.735
+<v Nicole F Yu>I also compared Costco with BJ's and
+Walmart.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/21-1
+00:03:19.735 --> 00:03:24.778
+<v Nicole F Yu>Those figures help put Costco's margins
+and market valuation in context.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/21-2
+00:03:24.778 --> 00:03:27.887
+<v Nicole F Yu>The app uses a DCF to set the entry
+ceiling.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/21-3
+00:03:27.887 --> 00:03:33.206
+<v Nicole F Yu>One limitation is that roughly 76% of
+enterprise value comes from cash flows</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/21-4
+00:03:33.206 --> 00:03:35.278
+<v Nicole F Yu>beyond the five-year forecast.</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/22-0
+00:03:35.558 --> 00:03:37.155
+<v Nicole F Yu>So,
+the discount rate and long-term</v>
+
+3dee222f-816b-4390-9f9b-da886eca251b/22-1
+00:03:37.155 --> 00:03:37.998
+<v Nicole F Yu>assumptions matter.</v>

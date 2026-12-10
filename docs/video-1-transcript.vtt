@@ -1,0 +1,130 @@
+WEBVTT
+
+86e63f2c-711f-4b8b-93da-f3115121869c/4-0
+00:00:09.098 --> 00:00:13.363
+<v Nicole F Yu>Hello, for my project,
+I used OpenAI Codex to help build and</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/4-1
+00:00:13.363 --> 00:00:17.971
+<v Nicole F Yu>test the dashboard and Purdue GenAI Studio to challenge one of my</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/4-2
+00:00:17.971 --> 00:00:23.267
+<v Nicole F Yu>assumptions using Costco's filing.
+The analysis and recommendation are mine,</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/4-3
+00:00:23.267 --> 00:00:28.288
+<v Nicole F Yu>and this is an educational project.
+So my question was whether a reserve</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/4-4
+00:00:28.288 --> 00:00:29.938
+<v Nicole F Yu>portfolio should move 5%</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/6-0
+00:00:30.338 --> 00:00:34.441
+<v Nicole F Yu>from a global stock ETF into Costco.
+I built the app so I could check the</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/6-1
+00:00:34.441 --> 00:00:37.378
+<v Nicole F Yu>purchase price and effect on the
+portfolio together.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/7-0
+00:00:38.698 --> 00:00:40.778
+<v Nicole F Yu>We go to AI filing review.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/8-0
+00:00:43.898 --> 00:00:47.513
+<v Nicole F Yu>I assumed Costco's membership fees would
+grow 7% a year.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/8-1
+00:00:47.513 --> 00:00:51.635
+<v Nicole F Yu>I asked Purdue AI to find a reason that
+might be too optimistic.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/8-2
+00:00:51.635 --> 00:00:56.263
+<v Nicole F Yu>It flagged renewal pressure among some
+online memberships and in certain</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/8-3
+00:00:56.263 --> 00:00:57.658
+<v Nicole F Yu>international markets.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/9-0
+00:00:58.858 --> 00:01:01.400
+<v Nicole F Yu>I checked the cited passage against the
+filing.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/9-1
+00:01:01.400 --> 00:01:05.636
+<v Nicole F Yu>It supports the concern about renewals,
+but doesn't tell me how much membership</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/9-2
+00:01:05.636 --> 00:01:08.814
+<v Nicole F Yu>revenue will grow.
+I used that concern to choose a downside</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/9-3
+00:01:08.814 --> 00:01:09.978
+<v Nicole F Yu>scenario I could test.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/10-0
+00:01:11.898 --> 00:01:17.106
+<v Nicole F Yu>So on GitHub, in my original test,
+I wrote down my prediction before running</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/10-1
+00:01:17.106 --> 00:01:20.081
+<v Nicole F Yu>it.
+I expected a slower fee growth to lower</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/10-2
+00:01:20.081 --> 00:01:24.138
+<v Nicole F Yu>the valuation and leave the
+recommended allocation at 0.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/11-0
+00:01:27.658 --> 00:01:32.718
+<v Nicole F Yu>Here's what the,
+here's what the same assumption change</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/11-1
+00:01:32.718 --> 00:01:37.778
+<v Nicole F Yu>does in the revised model.
+When I switch from 7% to 5%,</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/12-0
+00:01:41.258 --> 00:01:49.138
+<v Nicole F Yu>The maximum entry price drops from $184.
+67 to $167.34.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/13-0
+00:01:49.898 --> 00:01:57.174
+<v Nicole F Yu>My recommendation stays at 0% because the
+December 1st market price was above both</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/13-1
+00:01:57.174 --> 00:01:58.138
+<v Nicole F Yu>thresholds.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/14-0
+00:02:01.898 --> 00:02:05.454
+<v Nicole F Yu>The filing helped me identify a risk
+worth testing.</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/14-1
+00:02:05.454 --> 00:02:09.143
+<v Nicole F Yu>The app lets me see how that risk affects
+our numbers,</v>
+
+86e63f2c-711f-4b8b-93da-f3115121869c/14-2
+00:02:09.143 --> 00:02:12.698
+<v Nicole F Yu>and I can reset the scenario to get back
+to baseline.</v>
