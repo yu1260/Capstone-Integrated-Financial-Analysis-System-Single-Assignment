@@ -20,5 +20,6 @@
 | Partner challenge to a financial assumption | Record Alina’s actual challenge and the student’s disposition. The existing cold run covers usability and output reproduction. |
 | Independent cold run of the revised app | Obtain a fresh run with the tested commit, scenario values, reset, and recommended allocation. |
 | Video 1 — How I built it with AI | [YouTube recording](https://youtu.be/IWF7uAEOy-M). Signed-out playback and webcam check still to verify. |
-| Videos 2 and 3 | Add the final links and check signed-out playback. Verify webcam visibility in both and the live dashboard at the opening of Video 3. |
+| Video 2 — Technical overview | [YouTube recording](https://youtu.be/odEEA9VgIls). Signed-out playback and webcam check still to verify. |
+| Video 3 — Committee presentation | [YouTube recording](https://youtu.be/zLDyAyvLnFU). Signed-out playback, webcam visibility, and the live dashboard opening still to verify. |
 | Video 2 and 3 transcripts | Add transcripts with timestamps taken from the final recordings. Check access and verify timestamps against playback. |
