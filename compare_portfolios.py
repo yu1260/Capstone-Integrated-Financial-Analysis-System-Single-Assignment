@@ -79,6 +79,7 @@ def compare(prices_path, settings):
         "monthly_returns": len(dates) - 1,
         "method": "Fixed weights under each stress; no reoptimization after funding.",
         "base": evaluate_pair(sleeves, correlations, mandate),
+        "net_return_floor": mandate.net_floor,
         "stresses": {
             "Alternate 36-month window": evaluate_pair(shorter, short_correlations, mandate),
             "VT expected return minus 1 pp": evaluate_pair(shifted, correlations, mandate),

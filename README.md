@@ -4,7 +4,7 @@ OpenAI Codex assisted with the Python application, financial calculations, and v
 
 ## Start the app
 
-Use Python 3.13. In VS Code, open the `439 FINAL PROJECT` folder inside the repository. In its PowerShell terminal, run:
+Use Python 3.13. Open the cloned repository folder in VS Code and run this command in its PowerShell terminal:
 
 ```powershell
 python -B app.py
@@ -12,7 +12,7 @@ python -B app.py
 
 Open [http://127.0.0.1:8501](http://127.0.0.1:8501). The visible output is **Costco allocation review**. The first screen should show the December 1, 2026 market close of $1,077.06, the $213.35 maximum entry price, and a 0% COST recommendation. Stop the server with Ctrl+C.
 
-The app uses the standard library and the aligned price file in `data/monthly-adjusted-prices.csv`. In a fresh GitHub checkout, fetch the local input before starting the app:
+The app uses the standard library and the aligned price file included at `data/monthly-adjusted-prices.csv`. If that file is missing, fetch it before starting the app:
 
 ```powershell
 python -B fetch_monthly_prices.py
@@ -21,7 +21,7 @@ python -B app.py
 
 The fetch requires internet access. The [data note](docs/portfolio-data-source.md) documents the original snapshot and the possibility of provider revisions.
 
-Switch to **5% locked test** to reproduce the changed-input view and expand the forecast to see how it flows into cash. The **Portfolio comparison** shows the two mixes and the net return and verdict for each fixed-weight stress.
+The **Executive Overview** shows the recommendation, price and return comparisons, and AI filing-review status. In **Valuation**, select **5% locked test** to reproduce the changed-input view, then select **Reset to 7% baseline** to restore the baseline. Expand the forecast to see how the growth assumption flows into cash. **Portfolio comparison** shows both mixes and the results of each fixed-weight stress.
 
 ## Purdue GenAI Studio review
 
@@ -42,7 +42,7 @@ An independent reviewer should use their own computer and follow this README wit
 
 1. Start a timer, open the project folder, and follow **Start the app**.
 2. Open the local URL and verify the **Costco allocation review** title and the December 1 market close, entry ceiling, and **0% COST** recommendation listed above.
-3. Select **5% locked test** and verify the $193.11 entry ceiling and the unchanged 0% COST recommendation.
+3. Select **5% locked test** and verify the $193.11 entry ceiling and the unchanged 0% COST recommendation. Select **Reset to 7% baseline** and verify that the $213.35 ceiling returns.
 4. Record the following in the [cold-run log](docs/cold-run-log.md). If something fails, keep the first attempt and record any fix and fresh attempt.
 
 | Record | Your result |

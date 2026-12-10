@@ -41,6 +41,16 @@ section { background: white; border: 1px solid #dce3dc; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); gap: 12px; }
 .metrics div { background: #edf3ee; border-radius: 10px; padding: 12px; }
 .metrics strong { display: block; font-size: 1.45rem; }
+.hero .metrics { margin-top: 20px; color: #192a24; }
+.hero a { color: #d5efdf; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; }
+.chart { margin: 0; padding: 18px; border: 1px solid #dce3dc; border-radius: 12px; }
+.chart figcaption { font-weight: 700; margin-bottom: 12px; }
+.chart-label { display: flex; justify-content: space-between; gap: 12px; }
+.chart-track { position: relative; height: 10px; margin: 4px 0 12px; background: #edf3ee; border-radius: 5px; }
+.chart-bar { position: absolute; height: 100%; border-radius: inherit; background: #266b56; }
+.chart-bar.benchmark { background: #58665f; }
+.chart-zero { position: absolute; height: 100%; width: 1px; background: #192a24; }
 .checks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; }
 .jump-links, .scenario { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .jump-links a, .scenario a { display: inline-block; padding: 7px 13px; border-radius: 8px; }
@@ -109,6 +119,26 @@ def request_purdue_review():
     return raw
 
 
+def comparison_chart(title, rows, number_format):
+    """Render comparisons on a shared scale that includes zero."""
+    values = [value for _, value, _ in rows]
+    minimum = min(0, *values)
+    span = max(0, *values) - minimum or 1
+    zero = -minimum / span * 100
+    bars = []
+    for label, value, benchmark in rows:
+        start = (min(0, value) - minimum) / span * 100
+        width = abs(value) / span * 100
+        bar_class = "chart-bar benchmark" if benchmark else "chart-bar"
+        bars.append(
+            f'<div class="chart-label"><span>{label}</span><strong>{format(value, number_format)}</strong></div>'
+            f'<div class="chart-track" aria-hidden="true">'
+            f'<span class="{bar_class}" style="left:{start:.4f}%;width:{width:.4f}%"></span>'
+            f'<span class="chart-zero" style="left:{zero:.4f}%"></span></div>'
+        )
+    return f'<figure class="chart"><figcaption>{title}</figcaption>{"".join(bars)}</figure>'
+
+
 def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
     decision = committee_decision(settings, portfolios, scenario)
     mix_rows = ""
@@ -136,14 +166,17 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
             f"<td>{year['fcff_usd_m']:,.2f}</td></tr>"
         )
     if error:
+        review_status = "Review attempt unsuccessful"
         review_html = f"<p role='alert'><strong>Review rejected.</strong> {escape(error)}</p>"
     elif review:
+        review_status = "Citation matched. Analyst review required."
         review_html = (
             f"<p role='status'><strong>Citation matched. Analyst review required.</strong></p>"
             f"<blockquote>{escape(review['quote'])}</blockquote>"
             f"<p>{escape(review['challenge'])}</p>"
         )
     else:
+        review_status = "Review pending"
         review_html = "<p><strong>Review pending.</strong> Paste a response to check its filing citation.</p>"
     reasons = " ".join(decision["blocking_reasons"]) or "Valuation and portfolio checks passed."
     action_title = (
@@ -152,36 +185,48 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
     )
     baseline_current = ' aria-current="page"' if scenario == .07 else ""
     changed_current = ' aria-current="page"' if scenario == .05 else ""
+    price_chart = comparison_chart("Market price and entry ceiling (USD per share)", (
+        ("Market close", decision["market_close_usd"], False),
+        ("Maximum entry price", decision["maximum_entry_price_usd"], True),
+    ), ",.2f")
+    return_chart = comparison_chart("Modeled net annual return", (
+        ("Original ETF mix", portfolios["base"]["original"]["net"], False),
+        ("Hypothetical COST mix", portfolios["base"]["hypothetical"]["net"], False),
+        ("Mandate minimum", portfolios["net_return_floor"], True),
+    ), ".2%")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Costco allocation review</title><style>{STYLE}</style></head><body><main>
 <p class="muted">Analysis built with OpenAI Codex assistance. Education, not investment advice.</p>
 <header class="hero"><p>Reserve portfolio committee · {decision['as_of']} market close</p>
 <h1>Costco allocation review</h1>
+<h2>Executive Overview</h2>
 <p><strong>{action_title}</strong></p>
 <p class="intro">{escape(reasons)}</p>
 <div class="checks"><span>Valuation eligibility: <strong>{'Pass' if decision['valuation_pass'] else 'Fail'}</strong></span>
 <span>Hypothetical portfolio checks: <strong>{'Pass' if decision['portfolio_pass'] else 'Fail'}</strong></span></div>
+<p><a href="#filing-review">AI filing review</a> · <strong>{review_status}</strong></p>
+<div class="metrics"><div>Market close<strong>${decision['market_close_usd']:,.2f}</strong></div>
+<div>DCF value<strong>${decision['base_dcf_usd']:,.2f}</strong></div>
+<div>Maximum entry price<strong>${decision['maximum_entry_price_usd']:,.2f}</strong></div>
+<div>Recommended COST allocation<strong>{decision['recommended_cost_weight']:.0%}</strong></div></div>
 </header>
+<div class="charts">{price_chart}{return_chart}</div>
 <nav class="jump-links" aria-label="On this page">
 <a href="#valuation">Valuation</a><a href="#portfolio">Portfolios</a><a href="#filing-review">AI filing review</a>
 </nav>
 <section id="valuation"><h2>Valuation</h2>
 <nav class="scenario" aria-label="Membership-fee growth scenario">
-<a href="/#valuation"{baseline_current}>7% baseline</a>
+<a href="/#valuation"{baseline_current}>Reset to 7% baseline</a>
 <a href="/?scenario=5#valuation"{changed_current}>5% locked test</a>
 </nav>
 <p class="intro">The maximum entry price is 90% of the estimated value per share. The market close must be at or below that price to pass.</p>
-<div class="metrics"><div>Market close<strong>${decision['market_close_usd']:,.2f}</strong></div>
-<div>DCF value<strong>${decision['base_dcf_usd']:,.2f}</strong></div>
-<div>Maximum entry price<strong>${decision['maximum_entry_price_usd']:,.2f}</strong></div>
-<div>Price check<strong>{'Pass' if decision['valuation_pass'] else 'Fail'}</strong></div></div>
 <details><summary>Five-year cash-flow forecast (USD millions)</summary>
 <div class="scroll"><table><thead><tr><th>Fiscal year</th><th>Membership fees</th><th>Operating income</th>
 <th>Change in working capital</th><th>Free cash flow</th></tr></thead><tbody>{forecast_rows}</tbody></table></div>
 </details></section>
 <section id="portfolio"><h2>Portfolio comparison</h2>
-<p class="intro">The hypothetical mix moves 5 percentage points from VT to Costco. Net return subtracts the model’s annual cost. The mandate requires at least 6.00% net return.</p>
+<p class="intro">The hypothetical mix moves 5 percentage points from VT to Costco. Net return subtracts the model’s annual cost. The mandate requires at least {portfolios['net_return_floor']:.2%} net return.</p>
 <p class="muted">Prices through {portfolios['last_price_date']} · {portfolios['monthly_returns']} monthly returns.</p>
 <div class="scroll"><table><thead><tr><th>Mix</th><th>Weights</th><th>Net annual return</th><th>Annual volatility</th></tr></thead>
 <tbody>{mix_rows}</tbody></table></div>
