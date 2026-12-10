@@ -213,7 +213,7 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
 </header>
 <div class="charts">{price_chart}{return_chart}</div>
 <nav class="jump-links" aria-label="On this page">
-<a href="#valuation">Valuation</a><a href="#portfolio">Portfolios</a><a href="#filing-review">AI filing review</a>
+<a href="#valuation">Valuation</a><a href="#peer-comparison">Peer comparison</a><a href="#portfolio">Portfolios</a><a href="#filing-review">AI filing review</a>
 </nav>
 <section id="valuation"><h2>Valuation</h2>
 <nav class="scenario" aria-label="Membership-fee growth scenario">
@@ -225,7 +225,18 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
 <details><summary>Five-year cash-flow forecast (USD millions)</summary>
 <div class="scroll"><table><thead><tr><th>Fiscal year</th><th>Membership fees</th><th>Operating income</th>
 <th>Change in working capital</th><th>Free cash flow</th></tr></thead><tbody>{forecast_rows}</tbody></table></div>
-</details></section>
+</details>
+<h3 id="peer-comparison">Peer comparison</h3>
+<p class="intro">Each peer’s December 1, 2026 closing price divided by audited annual EPS gives its P/E. Applying that multiple to Costco’s EPS gives a price reference. The DCF sets the entry ceiling.</p>
+<div class="scroll"><table aria-label="Costco and peer valuation comparison">
+<thead><tr><th scope="col">Company</th><th scope="col">Fiscal year end</th><th scope="col">Operating margin</th><th scope="col">Diluted EPS</th><th scope="col">Dec. 1 close</th><th scope="col">P/E</th><th scope="col">Implied COST value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Costco</th><td>Aug. 30, 2026</td><td>3.85%</td><td>$20.76</td><td>$1,077.06</td><td>51.88×</td><td>—</td></tr>
+<tr><th scope="row">BJ’s</th><td>Jan. 31, 2026</td><td>3.81%</td><td>$4.38</td><td>$98.09</td><td>22.39×</td><td>$464.92</td></tr>
+<tr><th scope="row">Walmart</th><td>Jan. 31, 2026</td><td>4.18%</td><td>$2.73</td><td>$127.35</td><td>46.65×</td><td>$968.42</td></tr>
+</tbody></table></div>
+<p><a href="https://github.com/yu1260/Capstone-Integrated-Financial-Analysis-System-Single-Assignment/blob/main/docs/revised-valuation.md#two-peer-cross-check">Peer sources and methodology</a></p>
+</section>
 <section id="portfolio"><h2>Portfolio comparison</h2>
 <p class="intro">The hypothetical mix moves 5 percentage points from VT to Costco. Net return subtracts the model’s annual cost. The mandate requires at least {portfolios['net_return_floor']:.2%} net return.</p>
 <p class="muted">Prices through {portfolios['last_price_date']} · {portfolios['monthly_returns']} monthly returns.</p>

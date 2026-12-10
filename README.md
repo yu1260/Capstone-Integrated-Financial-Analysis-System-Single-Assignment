@@ -36,7 +36,7 @@ The app uses the Python standard library and the aligned price file included at 
 
 The fetch requires internet access. The [data note](docs/portfolio-data-source.md) documents the original snapshot and the possibility of provider revisions.
 
-The **Executive Overview** shows the recommendation, price and return comparisons, and AI filing-review status. In **Valuation**, select **5% growth sensitivity**, then select **Reset to 7% baseline** to restore the baseline. Expand the forecast to see how the growth assumption flows into cash. **Portfolio comparison** shows both mixes and the results of each fixed-weight stress.
+The **Executive Overview** shows the recommendation, price and return comparisons, and AI filing-review status. In **Valuation**, select **5% growth sensitivity**, then select **Reset to 7% baseline** to restore the baseline. Expand the forecast to see how the growth assumption flows into cash. Select **Peer comparison** to see the BJ’s and Walmart valuation references in the app. **Portfolio comparison** shows both mixes and the results of each fixed-weight stress.
 
 ## Purdue GenAI Studio review
 
@@ -58,11 +58,13 @@ An independent reviewer should use their own computer and follow this README wit
 1. Start a timer, open the project folder, and follow **Start the app**.
 2. Open the local URL and verify the **Costco allocation review** title and the December 1 market close, entry ceiling, and **0% COST** recommendation listed above.
 3. Select **5% growth sensitivity** and verify the $167.34 entry ceiling and the unchanged 0% COST recommendation. Select **Reset to 7% baseline** and verify that the $184.67 ceiling returns.
-4. Record the results below. If something fails, keep the first attempt and record any fix and fresh attempt. [Alina Mato’s cold run of the earlier model](docs/cold-run-log.md#independent-review--alina-mato)
+4. Select **Peer comparison** and verify the implied Costco values of $464.92 from BJ’s and $968.42 from Walmart.
+5. Record the results below. If something fails, keep the first attempt and record any fix and fresh attempt. If the browser shows an older version, stop the earlier server in its terminal with Ctrl+C, then launch the fresh checkout and reload the local URL. [Alina Mato’s cold run of the earlier model](docs/cold-run-log.md#independent-review--alina-mato)
 
 | Record | Your result |
 | --- | --- |
 | Environment (OS and Python version) | |
+| Git commit (`git rev-parse HEAD`) | |
 | Exact command or commands | |
 | Elapsed time to visible output | |
 | First failure, if any | |
