@@ -204,7 +204,7 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
 <p><strong>{action_title}</strong></p>
 <p class="intro">{escape(reasons)}</p>
 <div class="checks"><span>Valuation eligibility: <strong>{'Pass' if decision['valuation_pass'] else 'Fail'}</strong></span>
-<span>Hypothetical portfolio checks: <strong>{'Pass' if decision['portfolio_pass'] else 'Fail'}</strong></span></div>
+<span>Hypothetical {portfolios['base']['hypothetical']['weights']['COST']:.0%} COST trade: <strong>{'Pass' if decision['portfolio_pass'] else 'Fail'}</strong> on portfolio checks</span></div>
 <p><a href="#filing-review">AI filing review</a> · <strong>{review_status}</strong></p>
 <div class="metrics"><div>Market close<strong>${decision['market_close_usd']:,.2f}</strong></div>
 <div>DCF value<strong>${decision['base_dcf_usd']:,.2f}</strong></div>

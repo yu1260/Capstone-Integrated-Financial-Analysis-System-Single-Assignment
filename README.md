@@ -4,20 +4,33 @@ OpenAI Codex assisted with the Python application, financial calculations, and v
 
 ## Start the app
 
-Use Python 3.13. Open the cloned repository folder in VS Code and run this command in its PowerShell terminal:
+Install Git and Python 3.13 or 3.14. Open Terminal on macOS or PowerShell on Windows. Run the commands for your operating system one at a time.
+
+### macOS
+
+```sh
+cd ~/Documents
+git clone https://github.com/yu1260/Capstone-Integrated-Financial-Analysis-System-Single-Assignment.git
+cd Capstone-Integrated-Financial-Analysis-System-Single-Assignment
+git rev-parse HEAD
+python3 --version
+python3 -B app.py
+```
+
+### Windows PowerShell
 
 ```powershell
+cd ~/Documents
+git clone https://github.com/yu1260/Capstone-Integrated-Financial-Analysis-System-Single-Assignment.git
+cd Capstone-Integrated-Financial-Analysis-System-Single-Assignment
+git rev-parse HEAD
+python --version
 python -B app.py
 ```
 
-Open [http://127.0.0.1:8501](http://127.0.0.1:8501). The visible output is **Costco allocation review**. The first screen should show the December 1, 2026 market close of $1,077.06, the $213.35 maximum entry price, and a 0% COST recommendation. Stop the server with Ctrl+C.
+Keep Terminal or PowerShell running. Open a browser and type or paste [http://127.0.0.1:8501](http://127.0.0.1:8501) into its address bar. The **Costco allocation review** page should show the December 1, 2026 market close of $1,077.06, the $213.35 maximum entry price, and a 0% recommended COST allocation. The portfolio comparison evaluates a hypothetical 5% allocation. To stop the app, return to the terminal and press Ctrl+C.
 
-The app uses the standard library and the aligned price file included at `data/monthly-adjusted-prices.csv`. If that file is missing, fetch it before starting the app:
-
-```powershell
-python -B fetch_monthly_prices.py
-python -B app.py
-```
+The app uses the Python standard library and the aligned price file included at `data/monthly-adjusted-prices.csv`. If that file is missing, run `python3 -B fetch_monthly_prices.py` on macOS or `python -B fetch_monthly_prices.py` on Windows from the cloned repository, then rerun the launch command.
 
 The fetch requires internet access. The [data note](docs/portfolio-data-source.md) documents the original snapshot and the possibility of provider revisions.
 
@@ -43,7 +56,7 @@ An independent reviewer should use their own computer and follow this README wit
 1. Start a timer, open the project folder, and follow **Start the app**.
 2. Open the local URL and verify the **Costco allocation review** title and the December 1 market close, entry ceiling, and **0% COST** recommendation listed above.
 3. Select **5% locked test** and verify the $193.11 entry ceiling and the unchanged 0% COST recommendation. Select **Reset to 7% baseline** and verify that the $213.35 ceiling returns.
-4. Record the following in the [cold-run log](docs/cold-run-log.md). If something fails, keep the first attempt and record any fix and fresh attempt.
+4. Record the results below. If something fails, keep the first attempt and record any fix and fresh attempt. [Alina Mato’s independent cold-run record](docs/cold-run-log.md#independent-review--alina-mato)
 
 | Record | Your result |
 | --- | --- |
