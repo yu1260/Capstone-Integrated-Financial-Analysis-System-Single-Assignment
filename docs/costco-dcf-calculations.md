@@ -1,5 +1,7 @@
 # Costco DCF calculations
 
+This worksheet records the earlier model used for Alina’s cold run and the original locked test. The live app and CLI use the [revised valuation](revised-valuation.md). The links at the end preserve the original test output.
+
 Decision cutoff: December 1, 2026, regular market close (4:00 p.m. Eastern).
 
 Financial figures are in USD millions, shares are in millions, and prices are in USD per share. The market quote and entry rule are recorded in [project settings](project-settings.json).
@@ -107,7 +109,7 @@ The price rule implies a minimum DCF value of `1,077.06 / 0.90 = 1,196.7333…` 
 
 ### 1. Discount the cash flows
 
-Use **8.0% WACC** and **2.5% perpetual growth** as provisional model assumptions. The WACC is a scenario input. Discount fiscal year-end cash flows using 0.75 years from December 1 to the first year-end as an approximation, then one-year increments.
+The earlier model fixed WACC at **8.0%** and perpetual growth at **2.5%**. It discounted fiscal year-end cash flows using 0.75 years from December 1 to the first year-end as an approximation, then one-year increments.
 
 | Fiscal year | FCFF, USD millions | Years to cash flow | Present value, USD millions |
 | --- | ---: | ---: | ---: |
@@ -162,4 +164,4 @@ The student-authored prediction was [committed to GitHub before the run](https:/
 
 All three predicted decision outputs matched. The lower fee growth reduced operating income and the working-capital cash release. The entry ceiling remained below the fixed $1,077.06 close.
 
-Run `python -B committee_decision.py` for the baseline and `python -B committee_decision.py --fee-growth 0.05` for the changed case. [Saved comparison with all five forecast years](locked-changed-input-output.json)
+[Saved historical comparison with all five forecast years](locked-changed-input-output.json). The current CLI produces the revised sensitivity.

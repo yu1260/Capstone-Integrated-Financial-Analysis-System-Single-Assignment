@@ -4,6 +4,8 @@ OpenAI Codex assisted with the Python application, financial calculations, and v
 
 ## Start the app
 
+[Submission manifest and evidence](docs/submission-manifest.md)
+
 Install Git and Python 3.13 or 3.14. Open Terminal on macOS or PowerShell on Windows. Run the commands for your operating system one at a time.
 
 ### macOS
@@ -28,13 +30,13 @@ python --version
 python -B app.py
 ```
 
-Keep Terminal or PowerShell running. Open a browser and type or paste [http://127.0.0.1:8501](http://127.0.0.1:8501) into its address bar. The **Costco allocation review** page should show the December 1, 2026 market close of $1,077.06, the $213.35 maximum entry price, and a 0% recommended COST allocation. The portfolio comparison evaluates a hypothetical 5% allocation. To stop the app, return to the terminal and press Ctrl+C.
+Keep Terminal or PowerShell running. Open a browser and type or paste [http://127.0.0.1:8501](http://127.0.0.1:8501) into its address bar. The **Costco allocation review** page should show the December 1, 2026 market close of $1,077.06, the $184.67 maximum entry price, and a 0% recommended COST allocation. The portfolio comparison evaluates a hypothetical 5% allocation. To stop the app, return to the terminal and press Ctrl+C.
 
 The app uses the Python standard library and the aligned price file included at `data/monthly-adjusted-prices.csv`. If that file is missing, run `python3 -B fetch_monthly_prices.py` on macOS or `python -B fetch_monthly_prices.py` on Windows from the cloned repository, then rerun the launch command.
 
 The fetch requires internet access. The [data note](docs/portfolio-data-source.md) documents the original snapshot and the possibility of provider revisions.
 
-The **Executive Overview** shows the recommendation, price and return comparisons, and AI filing-review status. In **Valuation**, select **5% locked test** to reproduce the changed-input view, then select **Reset to 7% baseline** to restore the baseline. Expand the forecast to see how the growth assumption flows into cash. **Portfolio comparison** shows both mixes and the results of each fixed-weight stress.
+The **Executive Overview** shows the recommendation, price and return comparisons, and AI filing-review status. In **Valuation**, select **5% growth sensitivity**, then select **Reset to 7% baseline** to restore the baseline. Expand the forecast to see how the growth assumption flows into cash. **Portfolio comparison** shows both mixes and the results of each fixed-weight stress.
 
 ## Purdue GenAI Studio review
 
@@ -55,8 +57,8 @@ An independent reviewer should use their own computer and follow this README wit
 
 1. Start a timer, open the project folder, and follow **Start the app**.
 2. Open the local URL and verify the **Costco allocation review** title and the December 1 market close, entry ceiling, and **0% COST** recommendation listed above.
-3. Select **5% locked test** and verify the $193.11 entry ceiling and the unchanged 0% COST recommendation. Select **Reset to 7% baseline** and verify that the $213.35 ceiling returns.
-4. Record the results below. If something fails, keep the first attempt and record any fix and fresh attempt. [Alina Mato’s independent cold-run record](docs/cold-run-log.md#independent-review--alina-mato)
+3. Select **5% growth sensitivity** and verify the $167.34 entry ceiling and the unchanged 0% COST recommendation. Select **Reset to 7% baseline** and verify that the $184.67 ceiling returns.
+4. Record the results below. If something fails, keep the first attempt and record any fix and fresh attempt. [Alina Mato’s cold run of the earlier model](docs/cold-run-log.md#independent-review--alina-mato)
 
 | Record | Your result |
 | --- | --- |
@@ -71,7 +73,8 @@ An independent reviewer should use their own computer and follow this README wit
 
 - [DCF calculations](docs/costco-dcf-calculations.md)
 - [December portfolio comparison](docs/december-portfolio-output.json)
-- [Locked changed-input evidence](docs/locked-changed-input-output.json)
+- [Revised valuation and sensitivity](docs/revised-valuation.md)
+- [Historical locked changed-input evidence](docs/locked-changed-input-output.json)
 - [Stale quote test](docs/stale-quote-test.json)
 - [Live Purdue review and analyst disposition](docs/purdue-api-run.md)
 - [Evidence graph](docs/evidence-graph.csv)

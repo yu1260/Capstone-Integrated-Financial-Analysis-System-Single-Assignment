@@ -1,6 +1,6 @@
 # Locked changed-input prediction
 
-Student-authored prediction, recorded before the 5% run. GitHub commit and push are pending.
+Student-authored prediction for the historical 5% run. The [original prediction is available at commit `65a71dd`](https://github.com/yu1260/Project-1-Corporate-Finance-Application/blob/65a71ddac7352b6afd91121d3b30ee2d4dff3e33/docs/locked-changed-input-prediction.md). It specified the direction and decision effect. A numerical magnitude was not recorded before the run.
 
 If annual membership-fee growth falls from 7% to 5% in FY2027–FY2031, with everything else held fixed, I expect DCF value per share to **go down** from $237.06 and the entry ceiling to **go down** from $213.35.
 

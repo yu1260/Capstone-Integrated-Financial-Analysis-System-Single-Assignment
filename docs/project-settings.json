@@ -9,6 +9,16 @@
   "maximum_position_weight": 0.05,
   "funding_ticker": "VT",
   "entry_price_to_base_dcf": 0.90,
+  "discount_rate_inputs": {
+    "risk_free_rate": 0.0418,
+    "sector_beta": 1.12,
+    "equity_risk_premium": 0.0423,
+    "pretax_debt_cost": 0.0529,
+    "tax_rate": 0.247,
+    "debt_and_finance_leases_usd_m": 7575,
+    "common_shares_m": 443.129349,
+    "incremental_dilutive_shares_m": 0.474
+  },
   "market_quote": {
     "ticker": "COST",
     "date": "2026-12-01",

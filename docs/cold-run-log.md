@@ -13,6 +13,8 @@
 
 ## Independent review — Alina Mato
 
+This review covered the earlier model. See the [revised valuation](revised-valuation.md) for the current app values.
+
 | Field | Reviewer report |
 | --- | --- |
 | Date | December 9, 2026 |

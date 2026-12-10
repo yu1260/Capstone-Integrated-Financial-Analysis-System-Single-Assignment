@@ -1,0 +1,62 @@
+{
+  "as_of": "2026-12-01",
+  "ticker": "COST",
+  "membership_fee_growth": 0.05,
+  "forecast": [
+    {
+      "fiscal_year": 2027,
+      "membership_fee_revenue_usd_m": 6202.35,
+      "operating_income_usd_m": 12327.03,
+      "deferred_membership_fees_usd_m": 3156.3,
+      "working_capital_change_usd_m": -108.78,
+      "fcff_usd_m": 4725.47
+    },
+    {
+      "fiscal_year": 2028,
+      "membership_fee_revenue_usd_m": 6512.47,
+      "operating_income_usd_m": 13004.63,
+      "deferred_membership_fees_usd_m": 3314.12,
+      "working_capital_change_usd_m": -113.8,
+      "fcff_usd_m": 4960.8
+    },
+    {
+      "fiscal_year": 2029,
+      "membership_fee_revenue_usd_m": 6838.09,
+      "operating_income_usd_m": 13719.78,
+      "deferred_membership_fees_usd_m": 3479.82,
+      "working_capital_change_usd_m": -119.05,
+      "fcff_usd_m": 5207.83
+    },
+    {
+      "fiscal_year": 2030,
+      "membership_fee_revenue_usd_m": 7180.0,
+      "operating_income_usd_m": 14474.59,
+      "deferred_membership_fees_usd_m": 3653.81,
+      "working_capital_change_usd_m": -124.54,
+      "fcff_usd_m": 5467.15
+    },
+    {
+      "fiscal_year": 2031,
+      "membership_fee_revenue_usd_m": 7539.0,
+      "operating_income_usd_m": 15271.26,
+      "deferred_membership_fees_usd_m": 3836.5,
+      "working_capital_change_usd_m": -130.27,
+      "fcff_usd_m": 5739.37
+    }
+  ],
+  "wacc": 0.08840510908445473,
+  "diluted_shares_m": 443.603349,
+  "enterprise_value_usd_m": 82699.92,
+  "equity_value_usd_m": 82480.64,
+  "terminal_value_pv_usd_m": 62045.26,
+  "market_close_usd": 1077.06,
+  "base_dcf_usd": 185.93,
+  "maximum_entry_price_usd": 167.34,
+  "valuation_pass": false,
+  "portfolio_pass": true,
+  "portfolio_failures": {},
+  "recommended_cost_weight": 0,
+  "blocking_reasons": [
+    "Market close exceeds the maximum entry price."
+  ]
+}

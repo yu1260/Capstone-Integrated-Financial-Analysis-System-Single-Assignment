@@ -218,8 +218,9 @@ def render_page(settings, portfolios, scenario, raw="", review=None, error=""):
 <section id="valuation"><h2>Valuation</h2>
 <nav class="scenario" aria-label="Membership-fee growth scenario">
 <a href="/#valuation"{baseline_current}>Reset to 7% baseline</a>
-<a href="/?scenario=5#valuation"{changed_current}>5% locked test</a>
+<a href="/?scenario=5#valuation"{changed_current}>5% growth sensitivity</a>
 </nav>
+<p>Active fee growth <strong>{scenario:.0%}</strong> · WACC <strong>{decision['wacc']:.2%}</strong> · Diluted share estimate <strong>{decision['diluted_shares_m']:.3f} million</strong></p>
 <p class="intro">The maximum entry price is 90% of the estimated value per share. The market close must be at or below that price to pass.</p>
 <details><summary>Five-year cash-flow forecast (USD millions)</summary>
 <div class="scroll"><table><thead><tr><th>Fiscal year</th><th>Membership fees</th><th>Operating income</th>

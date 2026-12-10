@@ -6,9 +6,18 @@ import json
 from compare_portfolios import ROOT, compare
 
 
-def value_costco(fee_growth=0.07):
+def cost_of_capital(settings):
+    inputs = settings["discount_rate_inputs"]
+    debt_value = inputs["debt_and_finance_leases_usd_m"]
+    market_equity = settings["market_quote"]["unadjusted_close_usd"] * inputs["common_shares_m"]
+    debt_weight = debt_value / (market_equity + debt_value)
+    cost_of_equity = inputs["risk_free_rate"] + inputs["sector_beta"] * inputs["equity_risk_premium"]
+    after_tax_debt_cost = inputs["pretax_debt_cost"] * (1 - inputs["tax_rate"])
+    return (1 - debt_weight) * cost_of_equity + debt_weight * after_tax_debt_cost
+
+
+def value_costco(fee_growth, wacc, inputs):
     sales_growth = 0.06
-    wacc = 0.08
     terminal_growth = 0.025
     working_capital = 692 - 3006
     discounted_cash_flows = []
@@ -20,7 +29,7 @@ def value_costco(fee_growth=0.07):
         next_working_capital = 692 * sales_factor - 3006 * fee_factor
         working_capital_change = next_working_capital - working_capital
         cash_flow = (
-            operating_income * (1 - 0.247)
+            operating_income * (1 - inputs["tax_rate"])
             + 2674 * sales_factor
             - 7500 * (1 + sales_growth) ** (year - 1)
             - working_capital_change
@@ -37,9 +46,10 @@ def value_costco(fee_growth=0.07):
         })
     discounted_terminal = discounted_cash_flows[-1] * (1 + terminal_growth) / (wacc - terminal_growth)
     enterprise_value = sum(discounted_cash_flows) + discounted_terminal
-    shares = 443.129349
-    equity_value = enterprise_value + 21301 - 6162 - 1413 - 31.47 * shares
-    return equity_value / shares, forecast
+    equity_value = (enterprise_value + 21301 - inputs["debt_and_finance_leases_usd_m"]
+                    - 31.47 * inputs["common_shares_m"])
+    diluted_shares = inputs["common_shares_m"] + inputs["incremental_dilutive_shares_m"]
+    return equity_value / diluted_shares, forecast, enterprise_value, equity_value, discounted_terminal
 
 
 def committee_decision(settings, portfolios, fee_growth=0.07):
@@ -49,7 +59,9 @@ def committee_decision(settings, portfolios, fee_growth=0.07):
         raise ValueError("COST quote must match the decision date and ticker.")
     if portfolios["as_of"] != as_of:
         raise ValueError("Portfolio comparison must match the decision date.")
-    fair_value, forecast = value_costco(fee_growth)
+    inputs = settings["discount_rate_inputs"]
+    wacc = cost_of_capital(settings)
+    fair_value, forecast, enterprise_value, equity_value, terminal_pv = value_costco(fee_growth, wacc, inputs)
     entry_price = fair_value * settings["entry_price_to_base_dcf"]
     price_passes = quote["unadjusted_close_usd"] <= entry_price
     portfolio_failures = {}
@@ -70,6 +82,11 @@ def committee_decision(settings, portfolios, fee_growth=0.07):
         "ticker": settings["ticker"],
         "membership_fee_growth": fee_growth,
         "forecast": forecast,
+        "wacc": wacc,
+        "diluted_shares_m": inputs["common_shares_m"] + inputs["incremental_dilutive_shares_m"],
+        "enterprise_value_usd_m": round(enterprise_value, 2),
+        "equity_value_usd_m": round(equity_value, 2),
+        "terminal_value_pv_usd_m": round(terminal_pv, 2),
         "market_close_usd": quote["unadjusted_close_usd"],
         "base_dcf_usd": round(fair_value, 2),
         "maximum_entry_price_usd": round(entry_price, 2),
